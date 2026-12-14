@@ -251,6 +251,35 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
  .night.play .signal circle:last-child{transform-box:fill-box;transform-origin:center center;animation:arrive 1.25s ease 2}
  @keyframes arrive{0%{opacity:0;transform:scale(.75)}40%{opacity:.85}100%{opacity:.12;transform:scale(2.35)}}
 }
+/* A single ink impression travels from the opening plate into the six entries. */
+.wing-stop{color:#594c37;opacity:.33;display:block;width:clamp(37px,7vw,84px);position:absolute;right:0;bottom:1rem;transform:rotate(-9deg);pointer-events:none}
+.prelude{position:relative}
+.opening-trace{display:none;position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.opening-trace svg{width:100%;height:100%;display:block;overflow:hidden}
+.opening-trace .wing-band{color:#816443}
+.opening-trace[hidden]{display:none!important}
+.butterfly-thread .opening-trace{display:block}
+.butterfly-thread .wing-stop{opacity:.15}
+.butterfly-thread .wing-stop[data-active="yes"]{opacity:.05}
+.butterfly-thread .cover:has(.bridge-wings[data-away="yes"]) .leaf,.butterfly-thread .cover:has(.bridge-wings[data-away="yes"]) :is(.folio .torso,.folio .antennae){opacity:var(--bleach-original,0)}
+.butterfly-thread .cover:has(.bridge-wings[data-away="yes"]) .wing-shadow{opacity:calc(.24 * var(--bleach-original,0))}
+.bridge-wings{display:none;pointer-events:none}
+@media(min-width:960px){
+ .wing-stop{left:calc(100% + 3.2rem);bottom:.45rem}
+}
+@media(max-width:959px){
+ .wing-stop{top:-.34rem;bottom:auto;transform:rotate(-9deg) translateX(-4.9rem)}
+}
+@media(max-width:680px){
+ .wing-stop{width:2.45rem;top:.15rem;transform:rotate(-8deg) translateX(-3.65rem)}
+}
+@media(prefers-reduced-motion:reduce),print{
+ .opening-trace,.bridge-wings{display:none!important}
+}
+.butterfly-thread :is(.k,.titles,.stats,.index,.chapter-heading,.chat,.cap,.fin,.links){position:relative;z-index:4}
+.butterfly-thread main :is(h2,blockquote,p){position:relative;z-index:4}
+.butterfly-thread .cover:has(.bridge-wings[data-away="yes"]) .plate:before{opacity:.57}
+@media (prefers-contrast: more){.opening-trace,.wing-stop{display:none!important}.butterfly-thread .cover:has(.bridge-wings[data-away="yes"]) .folio :is(.leaf,.torso,.antennae){opacity:1}.butterfly-thread .folio .wing-shadow{opacity:.24}}
 </style>
 </head>
 <body>
@@ -260,7 +289,7 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
 <header class="cover" id="top">
   <div class="k">LX ARCHIVE · 人物卷 · 特别观察其二</div>
 
-  <div class="plate">
+  <div class="plate"><span class="bridge-wings" data-away="no" aria-hidden="true"></span>
 <svg class="folio" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一只未上色的蝴蝶线稿">
   <defs>
     <radialGradient id="wing-high" cx="88%" cy="70%" r="90%"><stop stop-color="#bfb6a6"/><stop offset=".26" stop-color="#e8e2d2"/><stop offset=".71" stop-color="#f9f7ec"/><stop offset="1" stop-color="#bdb6a8"/></radialGradient>
@@ -301,9 +330,9 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
     <g class="wing-shadow" fill="url(#shade)" filter="url(#float)"><use href="#wing-base"/><use href="#wing-base" transform="translate(300 0) scale(-1 1)"/></g>
     <g class="left leaf"><use href="#single-wing"/></g>
     <g class="right leaf"><use href="#single-wing" transform="translate(300 0) scale(-1 1)"/></g>
-    <g stroke="currentColor" stroke-width=".84" fill="none"><path d="M150 92 C 147 112, 147 136, 150 152 C 153 136, 153 112, 150 92" class="thin"/><path d="M146 88 C 138 74, 126 62, 116 56" class="thin"/><path d="M154 88 C 162 74, 174 62, 184 56" class="thin"/></g>
-    <use href="#insect"/><use href="#insect" transform="translate(300 0) scale(-1 1)"/>
-    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width=".72">
+    <g class="torso" stroke="currentColor" stroke-width=".84" fill="none"><path d="M150 92 C 147 112, 147 136, 150 152 C 153 136, 153 112, 150 92" class="thin"/><path d="M146 88 C 138 74, 126 62, 116 56" class="thin"/><path d="M154 88 C 162 74, 174 62, 184 56" class="thin"/></g>
+    <g class="torso"><use href="#insect"/><use href="#insect" transform="translate(300 0) scale(-1 1)"/></g>
+    <g class="antennae" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width=".72">
       <path d="M149 86Q136 60 113 53C103 49 100 39 92 30M151 86Q161 67 172 61C184 54 188 48 200 28"/>
       <path d="M92 30L89 27M200 28L202 24" stroke-width="1.7"/>
     </g>
@@ -332,13 +361,36 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
  <a href="#ch-5"><i aria-hidden="true">05</i>麻浪烫与其他小事</a>
  <a href="#ch-6"><i aria-hidden="true">06</i>未上色的蝴蝶</a>
 </nav>
-<main>
+<main><div class="opening-trace" hidden aria-hidden="true"><svg id="impression-stage" aria-hidden="true" role="presentation">
+ <defs>
+    <radialGradient id="follow-wash"><stop stop-color="#c5ad88" stop-opacity=".55"/><stop offset="1" stop-color="#c5ad88" stop-opacity="0"/></radialGradient>
+    <g id="follow-wing-shaft"><use href="#insect"/><use href="#insect" transform="translate(300 0) scale(-1 1)"/></g>
+ </defs>
+ <path class="traced-guide" stroke="#9b8b73" fill="none" stroke-width="1" stroke-dasharray="1 6" d="" opacity="0"/>
+ <path class="traced-path" stroke="#937a60" fill="none" stroke-width="1" stroke-linecap="round" opacity="0"/>
+ <g class="listen-echo" opacity="0">
+   <path d="" fill="none" stroke="#5b7471"/>
+ </g>
+ <g class="impression" opacity="0">
+   <g class="impression-fiber" color="#504737">
+     <g class="butter-left"><use href="#single-wing"/></g>
+     <g class="butter-right"><use href="#single-wing" transform="translate(300 0) scale(-1 1)"/></g>
+     <g class="butter-face"><use href="#follow-wing-shaft"/>
+      <path d="M149 86Q136 60 113 53C103 49 100 39 92 30M151 86Q161 67 172 61C184 54 188 48 200 28" fill="none" stroke="currentColor" stroke-width=".76" stroke-linecap="round"/>
+     </g>
+     <g class="graph"><circle cx="150" cy="101" r="35" fill="url(#follow-wash)"/><circle class="impression-tint" cx="150" cy="101" r="4" opacity=".56"/></g>
+   </g>
+   <g transform="translate(150 113) scale(1.8)" class="wing-band" opacity="0" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d=""/><path d="" opacity=".57"/>
+   </g>
+ </g>
+</svg></div>
 
 <svg class="stroke" viewBox="0 0 120 14"><path d="M4 9 C 30 3, 60 12, 116 6"/></svg>
 
 <!-- ================ 一 ================ -->
 <section class="rv" id="ch-1" aria-labelledby="h-1" tabindex="-1">
-  <h2 id="h-1">一<small>签到台与发饭</small><svg class="sketch s1" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-7 60 34)"><path d="M11 14H59V20A4 4 0 1 0 59 28V54H11V42A4 4 0 1 0 11 34Z" stroke-width="0.88" opacity="1"/><path d="M20 24H43M20 30H35M20 43H32M21 46H41" stroke-width="0.65" opacity="0.6"/><path d="M49 17V51" stroke-dasharray="1 3"/></g><g transform="rotate(8 60 34) translate(4 -2)"><path d="M59 14H107V34A4 4 0 1 0 107 42V54H59V28A4 4 0 1 0 59 20Z" stroke-width="0.88" opacity="1"/><path d="M72 24H96M72 30H91M72 43H85M72 46H98" stroke-width="0.65" opacity="0.8"/><path d="M66 17V51" stroke-dasharray="1 3"/></g><g class="vote"><path stroke="#a34c39" stroke-width="2.3" d="M83 26L88 32Q94 20 105 16"/></g></svg></h2>
+  <h2 id="h-1">一<small>签到台与发饭</small><svg class="sketch s1" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-7 60 34)"><path d="M11 14H59V20A4 4 0 1 0 59 28V54H11V42A4 4 0 1 0 11 34Z" stroke-width="0.88" opacity="1"/><path d="M20 24H43M20 30H35M20 43H32M21 46H41" stroke-width="0.65" opacity="0.6"/><path d="M49 17V51" stroke-dasharray="1 3"/></g><g transform="rotate(8 60 34) translate(4 -2)"><path d="M59 14H107V34A4 4 0 1 0 107 42V54H59V28A4 4 0 1 0 59 20Z" stroke-width="0.88" opacity="1"/><path d="M72 24H96M72 30H91M72 43H85M72 46H98" stroke-width="0.65" opacity="0.8"/><path d="M66 17V51" stroke-dasharray="1 3"/></g><g class="vote"><path stroke="#a34c39" stroke-width="2.3" d="M83 26L88 32Q94 20 105 16"/></g></svg><svg class="wing-stop" viewBox="0 0 300 210" aria-hidden="true"><use href="#single-wing"/><use href="#single-wing" transform="translate(300 0) scale(-1 1)"/><use href="#follow-wing-shaft"/></svg></h2>
   <p>2026 年 3 月 16 日晚上九点二十八分，一个人加了他微信，自报家门的方式很特别：「我是群聊『宠言PeTalk夺冠小队』的小番茄」。名叫周杭。深夜她才想起补一句：「对了s2黑客松我们见过的」「这个是我 我当时在前台负责签到hh」。他也想起来了——「哈哈哈，梁博星」「哎呀，印象深刻呀，印象深刻」。她追问「？咋说」，没有得到答案。</p>
   <p>接着是共同记忆的对账：「我们俩当时还在那里餐厅发饭，不知道记不记得」——原来两人的第一次并肩，是在黑客松的餐厅里给选手发饭。她说备赛那几天：「当时你们在辛苦备赛写代码的时候，我们就在会议室里坐着玩儿」「在看AI产品经理手册」。他抓住漏洞：「看产品经理手册叫玩[裂开]」「天才的世界」。</p>
   <div class="chat">
@@ -355,7 +407,7 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
 
 <!-- ================ 二 ================ -->
 <section class="rv" id="ch-2" aria-labelledby="h-2" tabindex="-1">
-  <h2 id="h-2">二<small>沉稳的配方</small><svg class="sketch s2" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25 Q12 -1 22 21 T46 18 Q61 26 71 22 T112 21" stroke-width="0.86" opacity="1.04"/><path d="M3 30 Q12 4 22 26 T46 23 Q61 31 71 27 T112 26" stroke-width="0.86" opacity="0.94"/><path d="M3 35 Q12 9 22 31 T46 28 Q61 36 71 32 T112 31" stroke-width="0.86" opacity="0.84"/><path d="M3 40 Q12 14 22 36 T46 33 Q61 41 71 37 T112 36" stroke-width="0.86" opacity="0.74"/><path d="M3 45 Q12 19 22 41 T46 38 Q61 46 71 42 T112 41" stroke-width="0.86" opacity="0.64"/><path d="M3 50 Q12 24 22 46 T46 43 Q61 51 71 47 T112 46" stroke-width="0.86" opacity="0.54"/><circle cx="88" cy="18" r="7.5" fill="#a44835" stroke="none"/><path d="M77 15Q90 17 105 15M80 18Q89 19 99 17" stroke-width="0.8" opacity="0.5"/></svg></h2>
+  <h2 id="h-2">二<small>沉稳的配方</small><svg class="sketch s2" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25 Q12 -1 22 21 T46 18 Q61 26 71 22 T112 21" stroke-width="0.86" opacity="1.04"/><path d="M3 30 Q12 4 22 26 T46 23 Q61 31 71 27 T112 26" stroke-width="0.86" opacity="0.94"/><path d="M3 35 Q12 9 22 31 T46 28 Q61 36 71 32 T112 31" stroke-width="0.86" opacity="0.84"/><path d="M3 40 Q12 14 22 36 T46 33 Q61 41 71 37 T112 36" stroke-width="0.86" opacity="0.74"/><path d="M3 45 Q12 19 22 41 T46 38 Q61 46 71 42 T112 41" stroke-width="0.86" opacity="0.64"/><path d="M3 50 Q12 24 22 46 T46 43 Q61 51 71 47 T112 46" stroke-width="0.86" opacity="0.54"/><circle cx="88" cy="18" r="7.5" fill="#a44835" stroke="none"/><path d="M77 15Q90 17 105 15M80 18Q89 19 99 17" stroke-width="0.8" opacity="0.5"/></svg><svg class="wing-stop" viewBox="0 0 300 210" aria-hidden="true"><use href="#single-wing"/><use href="#single-wing" transform="translate(300 0) scale(-1 1)"/><use href="#follow-wing-shaft"/></svg></h2>
   <p>3 月 22 日，路演结束的晚上，她发来那句后来进了他人格档案的评价：「星哥 你虽然年龄小 但是很沉稳」「看到了很多值得我学习的好的特质(✧∀✧)」。</p>
   <p>大多数人收到这种夸奖会谦虚或高兴。他做了第三种事——把「沉稳」当场拆解成一份可复制的配方：</p>
   <blockquote>「沉稳是个技能，倒确实可以习得的。<br>我更好的方式就是像这样多参加自己掌握不了的活动，<br>然后面对自己熟悉的场合，就会显得沉稳。」</blockquote>
@@ -366,7 +418,7 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
 
 <!-- ================ 三 ================ -->
 <section class="rv" id="ch-3" aria-labelledby="h-3" tabindex="-1">
-  <h2 id="h-3">三<small>凌晨一点四十九分的文章</small><svg class="sketch s3" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 62Q52 62 69 22M39 54Q65 49 81 39M58 39Q51 26 45 24" stroke-width="1.2" opacity="1"/><g fill="currentColor" fill-opacity=".12"><path d="M39 55Q40 39 21 37Q37 40 39 55ZM52 48Q64 53 88 40Q69 40 52 48ZM56 33Q50 22 34 22Q48 27 56 33Z" stroke-width="0.88" opacity="1"/></g><g class="bud" fill="#9d4733" fill-opacity=".09" stroke="#9d4733"><path transform="rotate(0 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(60 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(120 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(180 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(240 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(300 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/></g><circle cx="69" cy="21" r="2.8" fill="currentColor"/><path d="M81 39Q91 36 96 27Q87 27 81 39Z M84 37Q94 39 100 32Q91 32 84 37Z" stroke-width="0.86" opacity="0.8"/></svg></h2>
+  <h2 id="h-3">三<small>凌晨一点四十九分的文章</small><svg class="sketch s3" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 62Q52 62 69 22M39 54Q65 49 81 39M58 39Q51 26 45 24" stroke-width="1.2" opacity="1"/><g fill="currentColor" fill-opacity=".12"><path d="M39 55Q40 39 21 37Q37 40 39 55ZM52 48Q64 53 88 40Q69 40 52 48ZM56 33Q50 22 34 22Q48 27 56 33Z" stroke-width="0.88" opacity="1"/></g><g class="bud" fill="#9d4733" fill-opacity=".09" stroke="#9d4733"><path transform="rotate(0 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(60 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(120 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(180 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(240 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/><path transform="rotate(300 69 21)" d="M69 21C50 17 64 3 69 7Q84 9 69 21Z" opacity=".8" stroke-width=".75"/></g><circle cx="69" cy="21" r="2.8" fill="currentColor"/><path d="M81 39Q91 36 96 27Q87 27 81 39Z M84 37Q94 39 100 32Q91 32 84 37Z" stroke-width="0.86" opacity="0.8"/></svg><svg class="wing-stop" viewBox="0 0 300 210" aria-hidden="true"><use href="#single-wing"/><use href="#single-wing" transform="translate(300 0) scale(-1 1)"/><use href="#follow-wing-shaft"/></svg></h2>
   <p>3 月 25 日凌晨 1:49，她发来一篇文章：「你应该睡了吧，我看到这篇文章有些感触，想分享给你，也许你也会有些启发」。上午 10:28 他读到,回复只有一句：</p>
   <blockquote>「谢谢你呀，看过后我立马决定：清明回家！」</blockquote>
   <p>然后他做了一件档案里独一无二的事：从 10:28 写到 11:00，<b>用笔，在纸上，一笔一画</b>，写了一篇东西，拍照发给她——「也就是看到你的消息开始书写，一写完就发给你了」。她的反应先于内容落在字上：「这是你写的字吗hh 好工整呀」「你的字好好看」。他说：「不是重点，不是重点」。</p>
@@ -391,7 +443,7 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
 
 <!-- ================ 四 ================ -->
 <section class="rv" id="ch-4" aria-labelledby="h-4" tabindex="-1">
-  <h2 id="h-4">四<small>天涯共此时</small><svg class="sketch s4" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="22" r="12" fill="#fdfaf1" stroke-width="1.1"/><g class="dots"><path d="M6 46H28L32 37L37 53L41 30L44 49L49 43H71L75 50L79 31L84 54L89 38L93 46H114" stroke-width="1.15" opacity="1"/></g><g fill="#a3533f" stroke="none"><circle cx="5" cy="46" r="2.4"/><circle cx="115" cy="46" r="2.4"/></g></svg></h2>
+  <h2 id="h-4">四<small>天涯共此时</small><svg class="sketch s4" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="22" r="12" fill="#fdfaf1" stroke-width="1.1"/><g class="dots"><path d="M6 46H28L32 37L37 53L41 30L44 49L49 43H71L75 50L79 31L84 54L89 38L93 46H114" stroke-width="1.15" opacity="1"/></g><g fill="#a3533f" stroke="none"><circle cx="5" cy="46" r="2.4"/><circle cx="115" cy="46" r="2.4"/></g></svg><svg class="wing-stop" viewBox="0 0 300 210" aria-hidden="true"><use href="#single-wing"/><use href="#single-wing" transform="translate(300 0) scale(-1 1)"/><use href="#follow-wing-shaft"/></svg></h2>
   <p>4 月 6 日晚上，她推荐了小宇宙（他坦白：「之前还以为是知识星球[捂脸]」），然后发生了这段关系最独特的一幕——两个人，两座城，同一时刻按下同一期播客的播放键。</p>
   <button type="button" class="night" disabled aria-label="天涯共此时，两城的光线在月下相遇，重放动效"><svg class="city" viewBox="0 0 660 250" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><defs><radialGradient id="night-sky" cx=".5" cy=".58" r=".5"><stop stop-color="#f5d5a4" stop-opacity=".71"/><stop offset=".4" stop-color="#8eadba" stop-opacity=".23"/><stop offset="1" stop-color="#163442" stop-opacity="0"/></radialGradient>
  <linearGradient id="moonshine" x2="0" y2="1"><stop stop-color="#ffecbd"/><stop offset="1" stop-color="#d5c29d"/></linearGradient></defs>
@@ -420,7 +472,7 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
 
 <!-- ================ 五 ================ -->
 <section class="rv" id="ch-5" aria-labelledby="h-5" tabindex="-1">
-  <h2 id="h-5">五<small>麻浪烫与其他小事</small><svg class="sketch s5" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M34 37Q43 63 60 59Q80 59 86 37ZM44 59Q60 63 76 59M39 44Q56 49 81 43M63 35L94 5M69 36L101 9" stroke-width="1.12" opacity="1"/><ellipse cx="60" cy="37" rx="26.2" ry="3.3" fill="#e2d9c4"/><g class="steam"><path d="M49 31C31 21 60 20 49 6M56 31C43 16 70 16 57 4M62 29C55 22 76 18 69 10" stroke-width="1" opacity="0.65"/></g><path d="M41 37Q44 35 51 38T61 37T73 38M32 62L90 61" stroke-width="0.62" opacity="0.8"/></svg></h2>
+  <h2 id="h-5">五<small>麻浪烫与其他小事</small><svg class="sketch s5" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M34 37Q43 63 60 59Q80 59 86 37ZM44 59Q60 63 76 59M39 44Q56 49 81 43M63 35L94 5M69 36L101 9" stroke-width="1.12" opacity="1"/><ellipse cx="60" cy="37" rx="26.2" ry="3.3" fill="#e2d9c4"/><g class="steam"><path d="M49 31C31 21 60 20 49 6M56 31C43 16 70 16 57 4M62 29C55 22 76 18 69 10" stroke-width="1" opacity="0.65"/></g><path d="M41 37Q44 35 51 38T61 37T73 38M32 62L90 61" stroke-width="0.62" opacity="0.8"/></svg><svg class="wing-stop" viewBox="0 0 300 210" aria-hidden="true"><use href="#single-wing"/><use href="#single-wing" transform="translate(300 0) scale(-1 1)"/><use href="#follow-wing-shaft"/></svg></h2>
   <p>大事之间，是构成日常质感的小事。3 月 20 日他打错字，把麻辣烫打成「麻浪烫」，她说「好拗口的名字」；三周后的 4 月 10 日深夜，她拍来一张照片：「熟悉的麻辣烫」——一个错字活成了两个人的暗号。她剪了头发（「今天去的店，是一位新的理发师」「信任的力量」），他捧场；4 月 24 日深夜她发来会场布置的照片：「特意给你拍的」「这都是我们贴的 / 我，谭朗，还有其他小伙伴，李栋」，他回：「顶尖团队」。</p>
   <p>五一南京，他在金陵天地逛完六层商场,自我检讨式汇报：「很可惜，我没有一双发现好玩事物的眼睛」。她要验证新设备,随手征用他：「你能给我微信发个消息吗 / 315312」。他一秒照办：「315312」。——被人当作最顺手的那个验证节点，是一种不写进任何条款的信任。</p>
 </section>
@@ -429,7 +481,7 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
 
 <!-- ================ 六 ================ -->
 <section class="rv" id="ch-6" aria-labelledby="h-6" tabindex="-1">
-  <h2 id="h-6">六<small>未上色的蝴蝶</small><svg class="sketch s6" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M37 18L59 43 81 18M59 42Q52 28 53 15M60 39Q64 26 66 21M56 37C36 34 54 60 36 55M64 37C81 34 73 61 93 54M16 20H35L39 24M84 19H106" stroke-width="1" opacity="1"/><g fill="#a45136" stroke="none"><circle cx="53" cy="15" r="1.8"/><circle cx="66" cy="21" r="1.8"/></g></svg></h2>
+  <h2 id="h-6">六<small>未上色的蝴蝶</small><svg class="sketch s6" viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M37 18L59 43 81 18M59 42Q52 28 53 15M60 39Q64 26 66 21M56 37C36 34 54 60 36 55M64 37C81 34 73 61 93 54M16 20H35L39 24M84 19H106" stroke-width="1" opacity="1"/><g fill="#a45136" stroke="none"><circle cx="53" cy="15" r="1.8"/><circle cx="66" cy="21" r="1.8"/></g></svg><svg class="wing-stop" viewBox="0 0 300 210" aria-hidden="true"><use href="#single-wing"/><use href="#single-wing" transform="translate(300 0) scale(-1 1)"/><use href="#follow-wing-shaft"/></svg></h2>
   <p>6 月，他给巴别兽的伙伴们寄去西安的绿豆糕，随礼的还有他国画课上的画——给朗哥的那幅，是猛虎下山（她评价：「给朗哥的那个猛虎下山挺不错的」；他说：「朗哥老猛了」）。而给她的那幅，是一只蝴蝶。</p>
   <p>6 月 25 日，最后一段对话。她下午才知道有这份礼物（「呜呜呜[流泪][流泪][流泪]还在他们那里呢 都没见到」），他安慰「马上就拿到哈哈」，又预告「之前的画都太抽象了，现在略有所得，下次再展露一手」。然后她说出了那个发现——</p>
   <div class="chat">
@@ -600,6 +652,239 @@ blockquote:before{top:0;left:.3em}blockquote:after{bottom:0;right:0}
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden){clearTimeout(dry);clear();cancelAnimationFrame(washRAF);washRAF=0;}else issue();
  });
+})();
+</script>
+<script>
+(() => {
+ 'use strict';
+ const plate=document.querySelector('.plate'), hero=document.querySelector('.intro-link');
+ const sections=[...document.querySelectorAll('main>section[id^="ch-"]')];
+ const final=document.querySelector('.paint'), coverSvg=document.querySelector('.folio');
+ const root=document.querySelector('.wrap');
+ if(!plate || !coverSvg || !hero || sections.length!==6 || !final || !matchMedia) return;
+ const svg=document.querySelector('#impression-stage');
+ if(!svg) return;
+ const stage=svg.parentElement, flight=svg.querySelector('.impression'), legs=svg.querySelector('.graph'), dim=svg.querySelector('.impression-tint'), foil=svg.querySelector('.impression-fiber'), mark=svg.querySelector('.wing-band'), twins=svg.querySelector('.listen-echo'), wake=svg.querySelector('.traced-path'), depth=svg.querySelector('.traced-guide'), a=svg.querySelector('.butter-left'), b=svg.querySelector('.butter-right'), face=svg.querySelector('.butter-face');
+ const heads=sections.map(s=>s.querySelector('h2'));
+ const stops=heads.map(s=>s.querySelector('.wing-stop'));
+ const details=sections.map((s,i)=>i===2?s.querySelector('.letter'):i===3?s.querySelector('.night'):s.querySelector('p'));
+ let selected=0,track=[],obstacles=[],navMarks=[],sun=null,end=null,last=NaN,dirty=true,raf=0,glide=0;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)), mix=(a,b,t)=>a+(b-a)*t, ease=t=>.5-.5*Math.cos(Math.PI*clamp(t));
+ const ws=[.3,.16,.48,.53,.36,.30];
+ const colors=['#9e7850','#6d796e','#a85b44','#68858b','#906f4f','#565c51'];
+ const widths=[1,.53,.76,1.06,.85,1];
+ const symbols=[
+   ['M20 -11h39v22h-39v-22zm7 6h16m-16 6h11m10-11v20','M-58 -8h9m-13 5h7m-9 5h13'],
+   ['M25 13Q43 -18 47 -27M27 22Q57 -8 61 -14M-31 8Q-43 17 -59 24','M33 13Q46 13 51 6'],
+   ['M25 23Q52 24 63-8M52 12Q49 3 45 3M59 1Q68 7 70-5','M60 -9Q64 -23 71-16Q78 -11 75 -5Q69 1 62 -3Z'],
+   ['M-65 16Q-39-51 0-30Q39-51 65 16','M-58 20Q-39-25 0-22Q39-25 58 20'],
+   ['M31 17Q46 23 59 17M33 23Q45 29 57 23M40 15q-12-5-3-12m17 12q-8-5 2-13','M-53 7Q-61-1 -49-11'],
+   ['M27 -8h19m-13 8h27m-21 8h12','M-42-12l26 4m-48 6h43m-29 9l30-2']
+ ];
+ const getX=(r)=>r.left+r.width/2;
+ function layout() {
+   const Y=scrollY;
+   const W=innerWidth, H=innerHeight;
+   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+   const R=plate.getBoundingClientRect(), base=coverSvg.getBoundingClientRect();
+   const cover=plate.closest('header').getBoundingClientRect();
+   const nav=document.querySelector('.index').getBoundingClientRect();
+   const factor=base.width/600*1.77;
+   sun={x:base.left+base.width*.491,y:base.top+base.height*.461+Y,scale:factor,
+      start:Math.max(0,R.bottom+Y-Math.min(H*.68,425)), end:Math.max(142,cover.bottom+Y-H*.48),};
+   const trail=heads.map((h,i)=>{
+     const B=h.getBoundingClientRect(), S=stops[i].getBoundingClientRect();
+     let x=getX(S), size=Math.min(Math.max(S.width*.37,26),48);
+     if(W<960){
+       x=W<681 ? W-43 : B.right-38;
+       size=Math.min(size,33);
+     } else {
+       const outer= W-B.right;
+       if(outer<138) x=B.right+outer*.62;
+     }
+     const first=(details[i]??h).getBoundingClientRect(), documentY=B.top+Y;
+     // Flight continues at a fixed safe line in the right margin between chapter windows.
+     // On narrow phones, only the chapter headings and interstitial white spaces show it.
+     return {x:clamp(x,45,W-40),t:documentY-clamp(H*.28,120,250),h:documentY, bottom:B.bottom+Y, p:first.top+Y, size};
+   });
+   const F=final.getBoundingClientRect();
+   end={x:getX(F),t:F.top+Y-H*.55,y:F.top+Y+F.height*.49,h:F.top+Y,size:F.width/300*100};
+   const target=trail[0];
+   // Keep bounding boxes for live glyphs, so the paper impression never paints a word.
+   const cells=[...document.querySelectorAll('.titles h1,.titles .sub,.intro-link,.stats .stat,.index a,main h2,main p,.chat .t,.chat .me,.chat .her,.chat em,main blockquote,.cap,.fin')];
+   obstacles=cells.flatMap(el=>{
+     const iterator=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+     const rows=[];
+     for(let text=iterator.nextNode();text;text=iterator.nextNode()){
+       if(!text.textContent.trim())continue;
+       const range=document.createRange();
+       range.selectNodeContents(text);
+       for(const r of range.getClientRects()){
+         if(r.width<=0||r.height<=0)continue;
+         rows.push({l:r.left-1,r:r.right+1,t:r.top+Y-1,b:r.bottom+Y+1});
+       }
+     }
+     return rows;
+   });
+   if(sun.end<sun.start+260)sun.end=sun.start+260;
+   track=[
+     {p:sun.start, x:sun.x, y:sun.y-sun.start, k:0, step:0, scale:sun.scale, rotation:-13, opacity:1,mode:'cover'},
+     {p:mix(sun.start,sun.end,.52), x:W>=960?clamp(mix(sun.x,target.x,.46),55,W-40):clamp(W*.77,50,W-50), y:clamp(nav.top-sun.start+Y,120,H*.32), k:.23, step:0, scale:mix(sun.scale,target.size/96,.64), rotation:16,opacity:.87,mode:'launch'},
+     {p:Math.min(Math.max(sun.end,nav.bottom+Y-H*.34),target.t-26),x:target.x,y:Math.min(H*.36,219),k:.59,step:0,scale:target.size/96,rotation:-21,opacity:.59,mode:'fly'},
+   ];
+   const mobile=W<=800;
+   trail.forEach((t,i)=>{
+     const n=trail[i+1];
+     const r=i===0?.09:i===2?.22:i===3?.12:-.12;
+     const far=n?n.t:end.t;
+     const place=t.h-t.t+(mobile?9:34);
+     if(mobile){
+       track.push({p:t.t-72,x:t.x,y:place-51,step:i,k:.65,scale:t.size/105,rotation:-11,opacity:.38,mode:'arrive'});
+       track.push({p:t.t,x:t.x,y:place,step:i,k:.94,scale:t.size/92,rotation:14,opacity:.73,mode:'perch'});
+       track.push({p:t.t+Math.min(110,(far-t.t)*.14),x:t.x,y:place-44,step:i,k:.77,scale:t.size/94,rotation:-7,opacity:.07,mode:'depart'});
+       if(i===2||i===3) {
+         let visualTop=details[i].getBoundingClientRect().top+Y;
+         let enter=clamp(visualTop-H*.45,t.t+135,far-170);
+         let crest=clamp(visualTop-enter-23,83,H*.6);
+         track.push({p:enter-55,x:t.x,y:crest-34,step:i,k:.86,scale:t.size/95,rotation:-13,opacity:0,mode:'hidden'});
+         track.push({p:enter,x:t.x,y:crest,step:i,k:1,scale:t.size/84,rotation:-8,opacity:.64,mode:'visual'});
+         track.push({p:enter+47,x:t.x,y:crest-35,step:i,k:.84,scale:t.size/88,rotation:11,opacity:0,mode:'hidden'});
+       }
+       track.push({p:Math.max(t.t+111,far-160),x:t.x,y:place-96,step:i,k:.74,scale:t.size/95,rotation:-8,opacity:.09,mode:'margin'});
+     }else{
+       const nearFar=Math.max(t.t+90,far-145);
+       track.push({p:t.t,x:t.x,y:place,step:i,k:.98,scale:t.size/91,rotation:i%2?9:-10,opacity:.82,mode:'perch'});
+       track.push({p:Math.max(t.t+22,t.t+(far-t.t)*.38),x:t.x-9,y:Math.min(H*.47,350),step:i,k:.94,scale:t.size/96,rotation:-24*r,opacity:.63,mode:'margin'});
+       track.push({p:nearFar,x:t.x,y:Math.min(H*.3,220),step:i,k:.68,scale:t.size/99,rotation:12,opacity:.74,mode:'depart'});
+     }
+   });
+   const T=Math.max(end.t,track.at(-1).p+73),endY=end.y-T;
+   track.push({p:Math.max(track.at(-1).p+25,T-79),x:W-55,y:clamp(end.h-(T-79)-32,130,H*.63),step:5,k:.65,scale:trail[5].size/98,rotation:2,opacity:mobile?.61:.71,mode:'return'});
+   track.push({p:T,x:end.x,y:Math.max(70,endY),step:5,k:.12,scale:end.size/100,rotation:0,opacity:.48,mode:'clear'});
+   track.push({p:T+Math.min(155,H*.2),x:end.x,y:Math.max(70,endY-Math.min(155,H*.2)),step:5,k:0,scale:end.size/100,rotation:0,opacity:0,mode:'dissolve'});
+   track.sort((q,r)=>q.p-r.p);
+   navMarks=trail.map(r=>r.t);
+ }
+ const set=(el,k,v)=>el.setAttribute(k,v);
+ const at=(A,B,t,k)=>mix(A[k],B[k],t);
+ function trace(p,A,B,s){
+   const opacity=at(A,B,s,'opacity');
+   const flightMode=p<track[1].p?'cover-bridge':(s>.57?B.mode:A.mode);
+   const k=at(A,B,s,'k');
+   const own=(s>.62?B:A).step;
+   let x=at(A,B,s,'x'), y=at(A,B,s,'y');
+   let sz=at(A,B,s,'scale');
+   const tw=Math.sin(Math.PI*s)*(1-(1-k)*.22);
+   let alpha=clamp(opacity,0,1);
+   const ended=flightMode==='dissolve';
+   const nudge=end&&p>track[track.length-3].p; 
+   const tilt=at(A,B,s,'rotation')+tw*(nudge?0:3.7);
+   const W=innerWidth;
+   const radius=139*sz, vert=103*sz;
+   let pocket=1;
+   for(const box of obstacles){
+     const dX=Math.max(x-box.r,box.l-x,0), dY=Math.max(y+p-box.b,box.t-y-p,0);
+     if(dX>radius+8||dY>vert+8)continue;
+     const sep=Math.hypot(dX/(radius+8),dY/(vert+8));
+     pocket=Math.min(pocket,ease(clamp((sep-.02)/.79)));
+     if(pocket<.04)break;
+   }
+   const inText=W<=800 && p>sun.end && !nudge;
+   let penLine=0;
+   if(inText){
+     const between=flightMode==='hidden'||flightMode==='margin'||flightMode==='depart';
+     penLine=clamp((between?1-alpha:1-pocket)*.96);
+     const side=W<500?W-13:W-32;
+     x=mix(x,side,penLine);
+     sz=mix(sz,W<500?.042:.1,penLine);
+     alpha=mix(alpha*pocket,.62,penLine);
+   }else if(!nudge)alpha*=pocket;
+   const coords=(v)=>(Math.round(v*100)/100).toFixed(2);
+   set(flight,'transform',`translate(${coords(x-0.35*sz)} ${coords(y)}) rotate(${coords(tilt)}) scale(${coords(sz)}) translate(-150 -100)`);
+   set(flight,'opacity',coords(alpha*(.18+.82*ease((p-sun.start)/74))));
+   set(dim,'fill',colors[own]);
+   set(a,'transform',`translate(150 108) scale(${coords(1-ws[own]*tw*.66)} 1) translate(-150 -108)`);
+   set(b,'transform',`translate(150 108) scale(${coords(1-widths[own]*tw*.27)} 1) translate(-150 -108)`);
+   set(face,'opacity', coords(1-(.33*tw)));
+   set(legs,'opacity',coords(alpha*(.12+.63*k)));
+   set(foil,'opacity',coords(.6+.3*k));
+   set(mark,'stroke',colors[own]);
+   set(mark,'opacity',coords(k*(nudge?.11:.88)));
+   set(mark.firstElementChild,'d',symbols[own][0]);
+   set(mark.lastElementChild,'d',symbols[own][1]);
+   set(twins.firstElementChild,'d','M'+coords(x-31*sz)+' '+coords(y+21*sz)+'q'+coords(-35*sz)+' '+coords(-39*sz)+' '+coords(-59*sz)+' 0m'+coords(121*sz)+' 0q'+coords(28*sz)+' '+coords(-39*sz)+' '+coords(56*sz)+' 0');
+   set(twins,'opacity',own===3?coords(alpha*k*.63):'0');
+   const streak=40*sz*Math.sin(Math.PI*s); 
+   const x0=A.x,y0=A.y,dx=x-x0,dy=y-y0;
+   set(wake,'d',`M${coords(x-clamp(dx*.37,-50,50))} ${coords(y-clamp(dy*.52,-37,34))}q${coords(-dx*.12+4)} ${coords(-dy*.19+streak*.15)} ${coords(clamp(dx*.31,-32,32))} ${coords(clamp(dy*.5,-23,23))}`);
+   set(wake,'opacity',coords(alpha*.27*k*(1-(nudge?.76:.12))));
+   set(depth,'d','M'+coords(x)+' '+coords(y-43*sz-12)+'q0 -18 '+(x>W/2?-5:5)+' -27');
+   set(depth,'opacity',p<sun.end||nudge?'0':coords(alpha*.26));
+   stage.dataset.gutter = Number(penLine>.72).toString();
+   if(selected!==own||stage.dataset.step==='0'){selected=own;stops.forEach((e,i)=>e.dataset.active=i===own?'yes':'no')}
+   stage.dataset.step=String(own+1);stage.dataset.phase=flightMode;
+   stage.dataset.covered=String(ended);
+ }
+ function frame(){
+   raf=0;
+   if(reduced.matches){stage.hidden=true;svg.dataset.ready='no';svg.dataset.away='no';return}
+   if(dirty){layout();dirty=false;last=-NaN}
+   if(!track.length)return;
+   const p=scrollY;
+   if(last===p)return;
+   last=p;
+   const above=p<sun.start+2;
+   const below=p>=track.at(-1).p;
+   stage.hidden=above||below;
+   svg.dataset.ready='yes';
+   const marker=document.querySelector('.bridge-wings');
+   const dissolve=above?0:ease((p-sun.start)/74);
+   marker.dataset.away=above?'no':'yes';
+   plate.style.setProperty('--bleach-original',(1-dissolve).toFixed(3));
+   if(above||below) {stage.dataset.step=above?'0':'6';stage.dataset.phase=above?'cover':'finished';stops.forEach(e=>delete e.dataset.active);return}
+   const i=clamp(track.findIndex(x=>x.p>p),1,track.length-1);
+   const A=track[i-1],B=track[i];
+   trace(p,A,B,ease((p-A.p)/Math.max(1,B.p-A.p)));
+ }
+ function update(invalidate=false){
+   if(invalidate){dirty=true;last=-NaN}
+   if(!raf) raf=requestAnimationFrame(frame);
+ }
+ function adapt(){
+   document.documentElement.classList.toggle('butterfly-thread',!reduced.matches);
+   if(reduced.matches)cancel();
+   update(true);
+ }
+ function cancel(){if(glide) cancelAnimationFrame(glide);glide=0;}
+ function launch(e){
+   if(reduced.matches || e.button>0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey) return;
+   if(dirty){layout();dirty=false}
+   if(!track.length||!navMarks.length)return;
+   const Y=scrollY,end=Math.max(0,heads[0].getBoundingClientRect().top+Y-clamp(innerHeight*.19,88,166));
+   if(Y>=end-4)return;
+   e.preventDefault();
+   cancel();
+   if(location.hash!=='#ch-1') history.pushState(null,'','#ch-1');
+   const start=performance.now(),duration=clamp((end-Y)*2.1,750,1270);
+   function move(now){
+     const t=clamp((now-start)/duration);
+     scrollTo({top:mix(Y,end,ease(t)),behavior:'instant'});
+     update();
+     if(t<1) glide=requestAnimationFrame(move);
+     else{glide=0;sections[0].focus({preventScroll:true})}
+   }
+   glide=requestAnimationFrame(move);
+ }
+ hero.addEventListener('click',launch);
+ addEventListener('scroll',()=>update(),{passive:true});
+ for(const e of ['resize','popstate','pageshow','hashchange'])addEventListener(e,()=>{cancel();update(true)});
+ ['touchstart','wheel','pointerdown'].forEach(e=>addEventListener(e,cancel,{passive:true}));
+ addEventListener('keydown',e=>{if(['Home','End','Tab','PageUp','PageDown','Escape','ArrowUp','ArrowDown',' '].includes(e.key))cancel()});
+ if('ResizeObserver' in window)new ResizeObserver(()=>update(true)).observe(root);
+ if(reduced.addEventListener)reduced.addEventListener('change',adapt);else if(reduced.addListener)reduced.addListener(adapt);
+ document.fonts?.ready.then(()=>update(true));
+ adapt();
 })();
 </script>
 </body>
